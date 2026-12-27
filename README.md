@@ -32,7 +32,9 @@ OSPF
 
 # Протокол выполнения
 
-[123](#router2)
+[- Router1](#router1)
+[- Router2](#router2)
+[- Router3](#router3)
 
 Разворачиваем 3 виртуальные машины. Так как мы планируем настроить OSPF, все 3 виртуальные машины должны быть соединены между собой (разными VLAN), 
 а также иметь одну (или несколько) доолнительных сетей, к которым, далее OSPF сформирует маршруты. Исходя из данных требований, мы можем нарисовать топологию сети:
@@ -40,7 +42,7 @@ OSPF
 
 <img width="593" height="484" alt="image" src="https://github.com/user-attachments/assets/1edd6dec-e7b0-4e9d-a815-953147e80c10" />
 
-**router1**
+# router1
 
 ```
 E:\Vagrant\ospf>vagrant ssh router1
@@ -408,7 +410,6 @@ rtt min/avg/max/mdev = 0.485/0.556/0.788/0.072 ms
 root@router1:~#
 ```
 
-**router2**
-#router2
 # router2
-## router2
+
+# router3
