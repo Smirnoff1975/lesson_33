@@ -412,4 +412,562 @@ root@router1:~#
 
 # router2
 
+```
+E:\Vagrant\ospf>vagrant ssh router2
+***
+
+vagrant@router2:~$
+vagrant@router2:~$
+vagrant@router2:~$ sudo -i
+root@router2:~# apt update
+Get:1 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Hit:2 http://archive.ubuntu.com/ubuntu jammy InRelease
+Get:3 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:4 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [3855 kB]
+***
+
+Fetched 50.0 MB in 12s (4195 kB/s)
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+325 packages can be upgraded. Run 'apt list --upgradable' to see them.
+root@router2:~# apt install traceroute tcpdump net-tools
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following NEW packages will be installed:
+  net-tools traceroute
+The following packages will be upgraded:
+  tcpdump
+***
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+root@router2:~# systemctl stop ufw
+root@router2:~# systemctl disable ufw
+Synchronizing state of ufw.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install disable ufw
+Removed /etc/systemd/system/multi-user.target.wants/ufw.service.
+root@router2:~# curl -s https://deb.frrouting.org/frr/keys.gpg | sudo tee /usr/share/keyrings/frrouting.gpg > /dev/null
+root@router2:~# ll /usr/share/keyrings/frrouting.gpg
+-rw-r--r-- 1 root root 16112 Dec 26 19:45 /usr/share/keyrings/frrouting.gpg
+root@router2:~# echo deb '[signed-by=/usr/share/keyrings/frrouting.gpg]' https://deb.frrouting.org/frr \
+>      $(lsb_release -s -c) frr-stable | sudo tee -a /etc/apt/sources.list.d/frr.list
+deb [signed-by=/usr/share/keyrings/frrouting.gpg] https://deb.frrouting.org/frr jammy frr-stable
+root@router2:~#
+root@router2:~# apt update
+Hit:1 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu jammy InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu jammy-updates InRelease
+***
+
+324 packages can be upgraded. Run 'apt list --upgradable' to see them.
+root@router2:~# apt install frr frr-pythontools
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  libc-ares2 libpcre2-posix3 libyang3
+Suggested packages:
+  frr-doc
+***
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+root@router2:~#
+root@router2:~#
+root@router2:~# echo "net.ipv4.conf.all.forwarding = 1" >> /etc/sysctl.conf
+root@router2:~# sysctl net.ipv4.conf.all.forwarding=1
+net.ipv4.conf.all.forwarding = 1
+root@router2:~# sysctl net.ipv4.conf.all.forwarding
+net.ipv4.conf.all.forwarding = 1
+root@router2:~# nano /etc/frr/daemons
+root@router2:~# root@router2:~#
+root@router2:~# ip a | grep "inet "
+    inet 127.0.0.1/8 scope host lo
+    inet 10.0.2.15/24 metric 100 brd 10.0.2.255 scope global dynamic enp0s3
+    inet 10.0.10.2/30 brd 10.0.10.3 scope global enp0s8
+    inet 10.0.11.2/30 brd 10.0.11.3 scope global enp0s9
+    inet 192.168.20.1/24 brd 192.168.20.255 scope global enp0s10
+    inet 192.168.57.11/24 brd 192.168.57.255 scope global enp0s16
+root@router2:~# vtysh
+
+Hello, this is FRRouting (version 10.7.1).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+router2# show interface brief
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+enp0s3          up      default         10.0.2.15/24
+                                        + fd17:625c:f037:2:44:a4ff:fe14:4581/64
+enp0s8          up      default         10.0.10.2/30
+                                        fe80::a00:27ff:fe40:67e3/64
+enp0s9          up      default         10.0.11.2/30
+                                        fe80::a00:27ff:fe5a:b72e/64
+enp0s10         up      default         192.168.20.1/24
+                                        fe80::a00:27ff:fe64:f667/64
+enp0s16         up      default         192.168.57.11/24
+                                        fe80::a00:27ff:fe8c:c020/64
+lo              up      default
+
+router2#
+router2# nano /etc/frr/frr.conf
+% Unknown command: nano /etc/frr/frr.conf
+router2# exit
+root@router2:~# nano /etc/frr/frr.conf
+root@router2:~#
+root@router2:~# cat /etc/frr/frr.conf
+# default to using syslog. /etc/rsyslog.d/45-frr.conf places the log in
+# /var/log/frr/frr.log
+#
+# Note:
+# FRR's configuration shell, vtysh, dynamically edits the live, in-memory
+# configuration while FRR is running. When instructed, vtysh will persist the
+# live configuration to this file, overwriting its contents. If you want to
+# avoid this, you can edit this file manually before starting FRR, or instruct
+# vtysh to write configuration to a different file.
+frr version 8.1
+frr defaults traditional
+
+hostname router2
+log syslog informational
+no ipv6 forwarding
+service integrated-vtysh-config
+
+interface enp0s8
+ description r2-r1
+ ip address 10.0.10.2/30
+ ip ospf mtu-ignore
+ ip ospf hello-interval 10
+ ip ospf dead-interval 30
+
+interface enp0s9
+ description r2-r3
+ ip address 10.0.11.2/30
+ ip ospf mtu-ignore
+ !ip ospf cost 45
+ ip ospf hello-interval 10
+ ip ospf dead-interval 30
+
+interface enp0s10
+ description net_router2
+ ip address 192.168.20.1/24
+ ip ospf mtu-ignore
+ !ip ospf cost 45
+ ip ospf hello-interval 10
+ ip ospf dead-interval 30
+
+router ospf
+ router-id 1.1.1.2
+ network 10.0.10.0/30 area 0
+ network 10.0.11.0/30 area 0
+ network 192.168.20.0/24 area 0
+ neighbor 10.0.10.1
+ neighbor 10.0.11.1
+
+log file /var/log/frr/frr.log
+default-information originate always
+root@router2:~#
+root@router2:~#
+root@router2:~#
+root@router2:~#
+root@router2:~# systemctl restart frr
+root@router2:~# systemctl enable frr
+Synchronizing state of frr.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable frr
+root@router2:~# systemctl status frr
+? frr.service - FRRouting
+     Loaded: loaded (/lib/systemd/system/frr.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sat 2026-12-26 21:20:57 UTC; 23s ago
+       Docs: https://frrouting.readthedocs.io/en/latest/setup.html
+   Main PID: 4479 (watchfrr)
+     Status: "FRR Operational"
+      Tasks: 10 (limit: 1115)
+     Memory: 20.1M
+        CPU: 256ms
+     CGroup: /system.slice/frr.service
+             +-4479 /usr/lib/frr/watchfrr -d mgmtd zebra ospfd staticd
+             +-4490 /usr/lib/frr/mgmtd -d -F traditional -A 127.0.0.1
+             +-4492 /usr/lib/frr/zebra -d -F traditional -A 127.0.0.1 -s 90000000
+             +-4497 /usr/lib/frr/ospfd -d -F traditional -A 127.0.0.1
+             L-4500 /usr/lib/frr/staticd -d -F traditional -A 127.0.0.1
+
+Dec 26 21:20:52 router2 watchfrr[4479]: [ZJW5C-1EHNT] restart all process 4480 exited with non-zero status 2
+Dec 26 21:20:56 router2 watchfrr[4479]: [QDG3Y-BY5TN] ospfd state -> up : connect succeeded
+Dec 26 21:20:57 router2 watchfrr[4479]: [QDG3Y-BY5TN] mgmtd state -> up : connect succeeded
+Dec 26 21:20:57 router2 watchfrr[4479]: [QDG3Y-BY5TN] zebra state -> up : connect succeeded
+Dec 26 21:20:57 router2 watchfrr[4479]: [QDG3Y-BY5TN] staticd state -> up : connect succeeded
+Dec 26 21:20:57 router2 watchfrr[4479]: [KWE5Q-QNGFC] all daemons up, doing startup-complete notify
+Dec 26 21:20:57 router2 frrinit.sh[4468]:  * Started watchfrr
+Dec 26 21:20:57 router2 systemd[1]: Started FRRouting.
+Dec 26 21:21:07 router2 zebra[4492]: [SAPXX-HP5B5][EC 4043309108] Extended Error: failed to retrieve link se>
+Dec 26 21:21:07 router2 zebra[4492]: [WVJCK-PPMGD][EC 4043309093] generic-netlink-cmd (NS 0) error: Operatio>
+root@router2:~#
+root@router2:~# ping 192.168.10.1
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=0.427 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=0.425 ms
+^C
+--- 192.168.10.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1007ms
+rtt min/avg/max/mdev = 0.425/0.426/0.427/0.001 ms
+root@router2:~# ping 192.168.30.1
+PING 192.168.30.1 (192.168.30.1) 56(84) bytes of data.
+64 bytes from 192.168.30.1: icmp_seq=1 ttl=64 time=0.631 ms
+64 bytes from 192.168.30.1: icmp_seq=2 ttl=64 time=0.259 ms
+^C
+--- 192.168.30.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1019ms
+rtt min/avg/max/mdev = 0.259/0.445/0.631/0.186 ms
+root@router2:~#
+
+Last login: Sat Dec 26 20:40:21 2026 from 10.0.2.2
+vagrant@router2:~$ sudo -i
+root@router2:~#
+root@router2:~# vtysh
+
+Hello, this is FRRouting (version 10.7.1).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+router2# show ip route ospf
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+IPv4 unicast VRF default:
+O>* 10.0.12.0/30 [110/200] via 10.0.10.1, enp0s8, weight 1, 00:22:15
+  *                        via 10.0.11.1, enp0s9, weight 1, 00:22:15
+O>* 192.168.10.0/24 [110/200] via 10.0.10.1, enp0s8, weight 1, 00:35:51
+O>* 192.168.30.0/24 [110/200] via 10.0.11.1, enp0s9, weight 1, 00:33:56
+router2# exit
+root@router2:~#
+root@router2:~#
+root@router2:~# tcpdump -i enp0s9
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+11:18:28.839304 IP 192.168.10.1 > router2: ICMP echo request, id 7, seq 14, length 64
+11:18:29.867809 IP 192.168.10.1 > router2: ICMP echo request, id 7, seq 15, length 64
+11:18:30.891821 IP 192.168.10.1 > router2: ICMP echo request, id 7, seq 16, length 64
+11:18:31.916158 IP 192.168.10.1 > router2: ICMP echo request, id 7, seq 17, length 64
+11:18:32.917358 IP 192.168.10.1 > router2: ICMP echo request, id 7, seq 18, length 64
+11:18:33.928199 IP 192.168.10.1 > router2: ICMP echo request, id 7, seq 19, length 64
+11:18:34.043695 IP router2 > ospf-all.mcast.net: OSPFv2, Hello, length 48
+^C
+7 packets captured
+7 packets received by filter
+0 packets dropped by kernel
+root@router2:~#
+root@router2:~#
+root@router2:~# tcpdump -i enp0s8
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s8, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+11:18:44.075953 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 29, length 64
+11:18:45.095603 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 30, length 64
+11:18:46.119952 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 31, length 64
+11:18:47.143967 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 32, length 64
+11:18:48.167686 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 33, length 64
+11:18:48.836471 IP 10.0.10.1 > ospf-all.mcast.net: OSPFv2, Hello, length 48
+11:18:49.192266 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 34, length 64
+11:18:50.216063 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 35, length 64
+^C
+8 packets captured
+8 packets received by filter
+0 packets dropped by kernel
+root@router2:~#
+root@router2:~#
+root@router2:~# sysctl net.ipv4.conf.all.rp_filter
+net.ipv4.conf.all.rp_filter = 2
+root@router2:~# sysctl net.ipv4.conf.all.rp_filter=0
+net.ipv4.conf.all.rp_filter = 0
+root@router2:~# sysctl net.ipv4.conf.all.rp_filter
+net.ipv4.conf.all.rp_filter = 0
+root@router2:~#
+root@router2:~# vtysh
+
+Hello, this is FRRouting (version 10.7.1).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+router2# conf t
+router2(config)# int enp0s8
+% Configuration applied with notes:
+No changes found to be committed!
+router2(config-if)# ip ospf cost 1000
+router2(config-if)# exit
+router2(config)# exit
+router2# show ip route ospf
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+IPv4 unicast VRF default:
+O>* 10.0.12.0/30 [110/200] via 10.0.11.1, enp0s9, weight 1, 00:00:29
+O>* 192.168.10.0/24 [110/300] via 10.0.11.1, enp0s9, weight 1, 00:00:29
+O>* 192.168.30.0/24 [110/200] via 10.0.11.1, enp0s9, weight 1, 00:48:05
+router2# exit
+root@router2:~#
+root@router2:~#
+root@router2:~# tcpdump -i enp0s9
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+11:23:18.477464 IP 192.168.10.1 > router2: ICMP echo request, id 8, seq 11, length 64
+11:23:18.477489 IP router2 > 192.168.10.1: ICMP echo reply, id 8, seq 11, length 64
+11:23:19.501691 IP 192.168.10.1 > router2: ICMP echo request, id 8, seq 12, length 64
+11:23:19.501715 IP router2 > 192.168.10.1: ICMP echo reply, id 8, seq 12, length 64
+11:23:20.525298 IP 192.168.10.1 > router2: ICMP echo request, id 8, seq 13, length 64
+11:23:20.525324 IP router2 > 192.168.10.1: ICMP echo reply, id 8, seq 13, length 64
+11:23:21.549587 IP 192.168.10.1 > router2: ICMP echo request, id 8, seq 14, length 64
+11:23:21.549611 IP router2 > 192.168.10.1: ICMP echo reply, id 8, seq 14, length 64
+11:23:22.573483 IP 192.168.10.1 > router2: ICMP echo request, id 8, seq 15, length 64
+11:23:22.573507 IP router2 > 192.168.10.1: ICMP echo reply, id 8, seq 15, length 64
+11:23:23.597476 IP 192.168.10.1 > router2: ICMP echo request, id 8, seq 16, length 64
+11:23:23.597502 IP router2 > 192.168.10.1: ICMP echo reply, id 8, seq 16, length 64
+11:23:24.149831 IP router2 > ospf-all.mcast.net: OSPFv2, Hello, length 48
+^C
+13 packets captured
+13 packets received by filter
+0 packets dropped by kernel
+root@router2:~#
+```
+
 # router3
+
+```
+E:\Vagrant\ospf>vagrant ssh router3
+***
+
+Last login: Sat Dec 26 20:12:52 2026 from 10.0.2.2
+vagrant@router3:~$ sudo -i
+root@router3:~# apt update
+Get:1 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Hit:2 http://archive.ubuntu.com/ubuntu jammy InRelease
+Get:3 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+***
+
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+325 packages can be upgraded. Run 'apt list --upgradable' to see them.
+root@router3:~# apt install traceroute tcpdump net-tools
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following NEW packages will be installed:
+  net-tools traceroute
+The following packages will be upgraded:
+  tcpdump
+***
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+root@router3:~# systemctl stop ufw
+root@router3:~# systemctl disable ufw
+Synchronizing state of ufw.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install disable ufw
+Removed /etc/systemd/system/multi-user.target.wants/ufw.service.
+root@router3:~# curl -s https://deb.frrouting.org/frr/keys.gpg | sudo tee /usr/share/keyrings/frrouting.gpg > /dev/null
+root@router3:~# echo deb '[signed-by=/usr/share/keyrings/frrouting.gpg]' https://deb.frrouting.org/frr \
+>      $(lsb_release -s -c) frr-stable | sudo tee -a /etc/apt/sources.list.d/frr.list
+deb [signed-by=/usr/share/keyrings/frrouting.gpg] https://deb.frrouting.org/frr jammy frr-stable
+root@router3:~#
+root@router3:~# cat /etc/apt/sources.list.d/frr.list
+deb [signed-by=/usr/share/keyrings/frrouting.gpg] https://deb.frrouting.org/frr jammy frr-stable
+root@router3:~#
+root@router3:~#
+root@router3:~# apt update
+Hit:1 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu jammy InRelease
+Get:3 https://deb.frrouting.org/frr jammy InRelease [56.7 kB]
+***
+
+Reading state information... Done
+324 packages can be upgraded. Run 'apt list --upgradable' to see them.
+root@router3:~# apt install frr frr-pythontools
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  libc-ares2 libpcre2-posix3 libyang3
+Suggested packages:
+  frr-doc
+***
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+root@router3:~#
+root@router3:~#
+root@router3:~# echo "net.ipv4.conf.all.forwarding = 1" >> /etc/sysctl.conf
+root@router3:~# sysctl net.ipv4.conf.all.forwarding=1
+net.ipv4.conf.all.forwarding = 1
+root@router3:~# sysctl net.ipv4.conf.all.forwarding
+net.ipv4.conf.all.forwarding = 1
+root@router3:~#
+root@router3:~# nano /etc/frr/daemons
+root@router3:~# root@router3:~#
+root@router3:~# ip a | grep "inet "
+    inet 127.0.0.1/8 scope host lo
+    inet 10.0.2.15/24 metric 100 brd 10.0.2.255 scope global dynamic enp0s3
+    inet 10.0.11.1/30 brd 10.0.11.3 scope global enp0s8
+    inet 10.0.12.2/30 brd 10.0.12.3 scope global enp0s9
+    inet 192.168.30.1/24 brd 192.168.30.255 scope global enp0s10
+    inet 192.168.57.12/24 brd 192.168.57.255 scope global enp0s16
+root@router3:~#
+root@router3:~# vtysh
+
+Hello, this is FRRouting (version 10.7.1).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+router3# show interface brief
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+enp0s3          up      default         10.0.2.15/24
+                                        + fd17:625c:f037:2:44:a4ff:fe14:4581/64
+enp0s8          up      default         10.0.11.1/30
+                                        fe80::a00:27ff:fe22:9452/64
+enp0s9          up      default         10.0.12.2/30
+                                        fe80::a00:27ff:fef7:e494/64
+enp0s10         up      default         192.168.30.1/24
+                                        fe80::a00:27ff:fe1c:73f5/64
+enp0s16         up      default         192.168.57.12/24
+                                        fe80::a00:27ff:fe0c:9b1/64
+lo              up      default
+
+router3#
+router3# nano /etc/frr/frr.conf
+% Unknown command: nano /etc/frr/frr.conf
+router3# exit
+root@router3:~# nano /etc/frr/frr.conf
+root@router3:~#
+root@router3:~# cat /etc/frr/frr.conf
+# default to using syslog. /etc/rsyslog.d/45-frr.conf places the log in
+# /var/log/frr/frr.log
+#
+# Note:
+# FRR's configuration shell, vtysh, dynamically edits the live, in-memory
+# configuration while FRR is running. When instructed, vtysh will persist the
+# live configuration to this file, overwriting its contents. If you want to
+# avoid this, you can edit this file manually before starting FRR, or instruct
+# vtysh to write configuration to a different file.
+frr version 8.1
+frr defaults traditional
+
+hostname router3
+log syslog informational
+no ipv6 forwarding
+service integrated-vtysh-config
+
+interface enp0s8
+ description r3-r2
+ ip address 10.0.11.1/30
+ ip ospf mtu-ignore
+ ip ospf hello-interval 10
+ ip ospf dead-interval 30
+
+interface enp0s9
+ description r3-r1
+ ip address 10.0.12.2/30
+ ip ospf mtu-ignore
+ !ip ospf cost 45
+ ip ospf hello-interval 10
+ ip ospf dead-interval 30
+
+interface enp0s10
+ description net_router3
+ ip address 192.168.30.1/24
+ ip ospf mtu-ignore
+ !ip ospf cost 45
+ ip ospf hello-interval 10
+ ip ospf dead-interval 30
+
+router ospf
+ router-id 1.1.1.3
+ network 10.0.11.0/30 area 0
+ network 10.0.12.0/30 area 0
+ network 192.168.30.0/24 area 0
+ neighbor 10.0.12.1
+ neighbor 10.0.11.2
+
+log file /var/log/frr/frr.log
+default-information originate always
+root@router3:~# ll /etc/frr/frr.conf
+-rw-r----- 1 frr frr 1280 Dec 26 21:10 /etc/frr/frr.conf
+root@router3:~#
+root@router3:~#
+root@router3:~#
+root@router3:~# systemctl restart frr
+root@router3:~# systemctl enable frr
+Synchronizing state of frr.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable frr
+root@router3:~# systemctl status frr
+? frr.service - FRRouting
+     Loaded: loaded (/lib/systemd/system/frr.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sat 2026-12-26 21:21:03 UTC; 22s ago
+       Docs: https://frrouting.readthedocs.io/en/latest/setup.html
+   Main PID: 3337 (watchfrr)
+     Status: "FRR Operational"
+      Tasks: 10 (limit: 1115)
+     Memory: 20.1M
+        CPU: 258ms
+     CGroup: /system.slice/frr.service
+             +-3337 /usr/lib/frr/watchfrr -d mgmtd zebra ospfd staticd
+             +-3348 /usr/lib/frr/mgmtd -d -F traditional -A 127.0.0.1
+             +-3350 /usr/lib/frr/zebra -d -F traditional -A 127.0.0.1 -s 90000000
+             +-3355 /usr/lib/frr/ospfd -d -F traditional -A 127.0.0.1
+             L-3358 /usr/lib/frr/staticd -d -F traditional -A 127.0.0.1
+
+Dec 26 21:20:58 router2 watchfrr[3337]: [ZJW5C-1EHNT] restart all process 3338 exited with non-zero status 2
+Dec 26 21:21:02 router2 watchfrr[3337]: [QDG3Y-BY5TN] ospfd state -> up : connect succeeded
+Dec 26 21:21:03 router2 watchfrr[3337]: [QDG3Y-BY5TN] staticd state -> up : connect succeeded
+Dec 26 21:21:03 router2 watchfrr[3337]: [QDG3Y-BY5TN] zebra state -> up : connect succeeded
+Dec 26 21:21:03 router2 watchfrr[3337]: [QDG3Y-BY5TN] mgmtd state -> up : connect succeeded
+Dec 26 21:21:03 router2 watchfrr[3337]: [KWE5Q-QNGFC] all daemons up, doing startup-complete notify
+Dec 26 21:21:03 router2 frrinit.sh[3327]:  * Started watchfrr
+Dec 26 21:21:03 router2 systemd[1]: Started FRRouting.
+Dec 26 21:21:13 router2 zebra[3350]: [SAPXX-HP5B5][EC 4043309108] Extended Error: failed to retrieve link se>
+Dec 26 21:21:13 router2 zebra[3350]: [WVJCK-PPMGD][EC 4043309093] generic-netlink-cmd (NS 0) error: Operatio>
+root@router3:~#
+root@router3:~# ping 192.168.10.1
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=0.396 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=0.326 ms
+^C
+--- 192.168.10.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1014ms
+rtt min/avg/max/mdev = 0.326/0.361/0.396/0.035 ms
+root@router3:~# ping 192.168.20.1
+PING 192.168.20.1 (192.168.20.1) 56(84) bytes of data.
+64 bytes from 192.168.20.1: icmp_seq=1 ttl=64 time=0.475 ms
+64 bytes from 192.168.20.1: icmp_seq=2 ttl=64 time=0.348 ms
+^C
+--- 192.168.20.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1026ms
+rtt min/avg/max/mdev = 0.348/0.411/0.475/0.063 ms
+root@router3:~#
+```
