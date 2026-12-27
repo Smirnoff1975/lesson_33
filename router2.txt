@@ -1,0 +1,490 @@
+E:\Vagrant\ospf>vagrant ssh router2
+Welcome to Ubuntu 22.04.2 LTS (GNU/Linux 5.15.0-71-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantageWelcome to Ubuntu 22.04.2 LTS (GNU/Linux 5.15.0-71-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantage
+
+  System information as of Sat Dec 26 19:43:24 UTC 2026
+
+  System load:              0.0
+  Usage of /:               3.7% of 38.70GB
+  Memory usage:             23%
+  Swap usage:               0%
+  Processes:                99
+  Users logged in:          0
+  IPv4 address for enp0s10: 192.168.20.1
+  IPv4 address for enp0s16: 192.168.57.11
+  IPv4 address for enp0s3:  10.0.2.15
+  IPv6 address for enp0s3:  fd17:625c:f037:2:44:a4ff:fe14:4581
+  IPv4 address for enp0s8:  10.0.10.2
+  IPv4 address for enp0s9:  10.0.11.2
+
+
+Expanded Security Maintenance for Applications is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+New release '24.04.5 LTS' available.
+Run 'do-release-upgrade' to upgrade to it.
+
+
+vagrant@router2:~$
+vagrant@router2:~$
+vagrant@router2:~$ sudo -i
+root@router2:~# apt update
+Get:1 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Hit:2 http://archive.ubuntu.com/ubuntu jammy InRelease
+Get:3 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:4 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [3855 kB]
+Get:5 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:6 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [14.1 MB]
+Get:7 http://security.ubuntu.com/ubuntu jammy-security/main Translation-en [537 kB]
+Get:8 http://security.ubuntu.com/ubuntu jammy-security/main amd64 c-n-f Metadata [14.7 kB]
+Get:9 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [6826 kB]
+Get:10 http://security.ubuntu.com/ubuntu jammy-security/restricted Translation-en [1308 kB]
+Get:11 http://archive.ubuntu.com/ubuntu jammy/universe Translation-en [5652 kB]
+Get:12 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 c-n-f Metadata [600 B]
+Get:13 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1100 kB]
+Get:14 http://security.ubuntu.com/ubuntu jammy-security/universe Translation-en [256 kB]
+Get:15 http://archive.ubuntu.com/ubuntu jammy/universe amd64 c-n-f Metadata [286 kB]
+Get:16 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 c-n-f Metadata [23.2 kB]
+Get:17 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [88.5 kB]
+Get:18 http://security.ubuntu.com/ubuntu jammy-security/multiverse Translation-en [13.9 kB]
+Get:19 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 c-n-f Metadata [544 B]
+Get:20 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [217 kB]
+Get:21 http://archive.ubuntu.com/ubuntu jammy/multiverse Translation-en [112 kB]
+Get:22 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 c-n-f Metadata [8372 B]
+Get:23 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4136 kB]
+Get:24 http://archive.ubuntu.com/ubuntu jammy-updates/main Translation-en [605 kB]
+Get:25 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 c-n-f Metadata [20.1 kB]
+Get:26 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [7116 kB]
+Get:27 http://archive.ubuntu.com/ubuntu jammy-updates/restricted Translation-en [1363 kB]
+Get:28 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 c-n-f Metadata [584 B]
+Get:29 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1330 kB]
+Get:30 http://archive.ubuntu.com/ubuntu jammy-updates/universe Translation-en [342 kB]
+Get:31 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 c-n-f Metadata [30.8 kB]
+Get:32 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [86.3 kB]
+Get:33 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse Translation-en [16.4 kB]
+Get:34 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 c-n-f Metadata [756 B]
+Get:35 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [95.1 kB]
+Get:36 http://archive.ubuntu.com/ubuntu jammy-backports/main Translation-en [11.4 kB]
+Get:37 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 c-n-f Metadata [412 B]
+Get:38 http://archive.ubuntu.com/ubuntu jammy-backports/restricted amd64 c-n-f Metadata [116 B]
+Get:39 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [33.6 kB]
+Get:40 http://archive.ubuntu.com/ubuntu jammy-backports/universe Translation-en [16.9 kB]
+Get:41 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 c-n-f Metadata [676 B]
+Get:42 http://archive.ubuntu.com/ubuntu jammy-backports/multiverse amd64 c-n-f Metadata [116 B]
+Fetched 50.0 MB in 12s (4195 kB/s)
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+325 packages can be upgraded. Run 'apt list --upgradable' to see them.
+root@router2:~# apt install traceroute tcpdump net-tools
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following NEW packages will be installed:
+  net-tools traceroute
+The following packages will be upgraded:
+  tcpdump
+1 upgraded, 2 newly installed, 0 to remove and 324 not upgraded.
+Need to get 751 kB of archives.
+After this operation, 971 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 tcpdump amd64 4.99.1-3ubuntu0.2 [501 kB]
+Get:2 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 net-tools amd64 1.60+git20181103.0eebece-1ubuntu5.4 [204 kB]
+Get:3 http://archive.ubuntu.com/ubuntu jammy/universe amd64 traceroute amd64 1:2.1.0-2 [45.4 kB]
+Fetched 751 kB in 1s (502 kB/s)
+(Reading database ... 63881 files and directories currently installed.)
+Preparing to unpack .../tcpdump_4.99.1-3ubuntu0.2_amd64.deb ...
+Unpacking tcpdump (4.99.1-3ubuntu0.2) over (4.99.1-3ubuntu0.1) ...
+Selecting previously unselected package net-tools.
+Preparing to unpack .../net-tools_1.60+git20181103.0eebece-1ubuntu5.4_amd64.deb ...
+Unpacking net-tools (1.60+git20181103.0eebece-1ubuntu5.4) ...
+Selecting previously unselected package traceroute.
+Preparing to unpack .../traceroute_1%3a2.1.0-2_amd64.deb ...
+Unpacking traceroute (1:2.1.0-2) ...
+Setting up tcpdump (4.99.1-3ubuntu0.2) ...
+Installing new version of config file /etc/apparmor.d/usr.bin.tcpdump ...
+Setting up net-tools (1.60+git20181103.0eebece-1ubuntu5.4) ...
+Setting up traceroute (1:2.1.0-2) ...
+update-alternatives: using /usr/bin/traceroute.db to provide /usr/bin/traceroute (traceroute) in auto mode
+update-alternatives: using /usr/bin/traceroute6.db to provide /usr/bin/traceroute6 (traceroute6) in auto mode
+update-alternatives: using /usr/bin/lft.db to provide /usr/bin/lft (lft) in auto mode
+update-alternatives: using /usr/bin/traceproto.db to provide /usr/bin/traceproto (traceproto) in auto mode
+update-alternatives: using /usr/sbin/tcptraceroute.db to provide /usr/sbin/tcptraceroute (tcptraceroute) in auto mode
+Processing triggers for man-db (2.10.2-1) ...
+Scanning processes...
+Scanning linux images...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+root@router2:~# systemctl stop ufw
+root@router2:~# systemctl disable ufw
+Synchronizing state of ufw.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install disable ufw
+Removed /etc/systemd/system/multi-user.target.wants/ufw.service.
+root@router2:~# curl -s https://deb.frrouting.org/frr/keys.gpg | sudo tee /usr/share/keyrings/frrouting.gpg > /dev/null
+root@router2:~# ll /usr/share/keyrings/frrouting.gpg
+-rw-r--r-- 1 root root 16112 Dec 26 19:45 /usr/share/keyrings/frrouting.gpg
+root@router2:~# echo deb '[signed-by=/usr/share/keyrings/frrouting.gpg]' https://deb.frrouting.org/frr \
+>      $(lsb_release -s -c) frr-stable | sudo tee -a /etc/apt/sources.list.d/frr.list
+deb [signed-by=/usr/share/keyrings/frrouting.gpg] https://deb.frrouting.org/frr jammy frr-stable
+root@router2:~#
+root@router2:~# apt update
+Hit:1 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu jammy InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu jammy-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu jammy-backports InRelease
+Get:5 https://deb.frrouting.org/frr jammy InRelease [56.7 kB]
+Get:6 https://deb.frrouting.org/frr jammy/frr-stable amd64 Packages [6918 B]
+Fetched 63.6 kB in 1s (77.5 kB/s)
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+324 packages can be upgraded. Run 'apt list --upgradable' to see them.
+root@router2:~# apt install frr frr-pythontools
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  libc-ares2 libpcre2-posix3 libyang3
+Suggested packages:
+  frr-doc
+The following NEW packages will be installed:
+  frr frr-pythontools libc-ares2 libpcre2-posix3 libyang3
+0 upgraded, 5 newly installed, 0 to remove and 324 not upgraded.
+Need to get 7808 kB of archives.
+After this operation, 43.1 MB of additional disk space will be used.
+Do you want to continue? [Y/n] Y
+Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libc-ares2 amd64 1.18.1-1ubuntu0.22.04.4 [45.2 kB]
+Get:2 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpcre2-posix3 amd64 10.39-3ubuntu0.2 [6134 B]
+Get:3 https://deb.frrouting.org/frr jammy/frr-stable amd64 libyang3 amd64 3.13.6-1~ubuntu22.04u1 [610 kB]
+Get:4 https://deb.frrouting.org/frr jammy/frr-stable amd64 frr amd64 10.7.1-0~ubuntu22.04.1 [7081 kB]
+Get:5 https://deb.frrouting.org/frr jammy/frr-stable amd64 frr-pythontools all 10.7.1-0~ubuntu22.04.1 [66.1 kB]
+Fetched 7808 kB in 4s (1948 kB/s)
+Selecting previously unselected package libc-ares2:amd64.
+(Reading database ... 63950 files and directories currently installed.)
+Preparing to unpack .../libc-ares2_1.18.1-1ubuntu0.22.04.4_amd64.deb ...
+Unpacking libc-ares2:amd64 (1.18.1-1ubuntu0.22.04.4) ...
+Selecting previously unselected package libpcre2-posix3:amd64.
+Preparing to unpack .../libpcre2-posix3_10.39-3ubuntu0.2_amd64.deb ...
+Unpacking libpcre2-posix3:amd64 (10.39-3ubuntu0.2) ...
+Selecting previously unselected package libyang3:amd64.
+Preparing to unpack .../libyang3_3.13.6-1~ubuntu22.04u1_amd64.deb ...
+Unpacking libyang3:amd64 (3.13.6-1~ubuntu22.04u1) ...
+Selecting previously unselected package frr.
+Preparing to unpack .../frr_10.7.1-0~ubuntu22.04.1_amd64.deb ...
+Unpacking frr (10.7.1-0~ubuntu22.04.1) ...
+Selecting previously unselected package frr-pythontools.
+Preparing to unpack .../frr-pythontools_10.7.1-0~ubuntu22.04.1_all.deb ...
+Unpacking frr-pythontools (10.7.1-0~ubuntu22.04.1) ...
+Setting up libyang3:amd64 (3.13.6-1~ubuntu22.04u1) ...
+Setting up libc-ares2:amd64 (1.18.1-1ubuntu0.22.04.4) ...
+Setting up libpcre2-posix3:amd64 (10.39-3ubuntu0.2) ...
+Setting up frr (10.7.1-0~ubuntu22.04.1) ...
+Adding group `frrvty' (GID 121) ...
+Done.
+Adding group `frr' (GID 122) ...
+Done.
+Warning: The home dir /nonexistent you specified can't be accessed: No such file or directory
+Adding system user `frr' (UID 113) ...
+Adding new user `frr' (UID 113) with group `frr' ...
+Not creating home directory `/nonexistent'.
+Created symlink /etc/systemd/system/multi-user.target.wants/frr.service > /lib/systemd/system/frr.service.
+Setting up frr-pythontools (10.7.1-0~ubuntu22.04.1) ...
+Processing triggers for rsyslog (8.2112.0-2ubuntu2.2) ...
+Processing triggers for man-db (2.10.2-1) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.1) ...
+Scanning processes...
+Scanning linux images...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+root@router2:~#
+root@router2:~#
+root@router2:~# echo "net.ipv4.conf.all.forwarding = 1" >> /etc/sysctl.conf
+root@router2:~# sysctl net.ipv4.conf.all.forwarding=1
+net.ipv4.conf.all.forwarding = 1
+root@router2:~# sysctl net.ipv4.conf.all.forwarding
+net.ipv4.conf.all.forwarding = 1
+root@router2:~# nano /etc/frr/daemons
+root@router2:~# root@router2:~#
+root@router2:~# ip a | grep "inet "
+    inet 127.0.0.1/8 scope host lo
+    inet 10.0.2.15/24 metric 100 brd 10.0.2.255 scope global dynamic enp0s3
+    inet 10.0.10.2/30 brd 10.0.10.3 scope global enp0s8
+    inet 10.0.11.2/30 brd 10.0.11.3 scope global enp0s9
+    inet 192.168.20.1/24 brd 192.168.20.255 scope global enp0s10
+    inet 192.168.57.11/24 brd 192.168.57.255 scope global enp0s16
+root@router2:~# vtysh
+
+Hello, this is FRRouting (version 10.7.1).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+router2# show interface brief
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+enp0s3          up      default         10.0.2.15/24
+                                        + fd17:625c:f037:2:44:a4ff:fe14:4581/64
+enp0s8          up      default         10.0.10.2/30
+                                        fe80::a00:27ff:fe40:67e3/64
+enp0s9          up      default         10.0.11.2/30
+                                        fe80::a00:27ff:fe5a:b72e/64
+enp0s10         up      default         192.168.20.1/24
+                                        fe80::a00:27ff:fe64:f667/64
+enp0s16         up      default         192.168.57.11/24
+                                        fe80::a00:27ff:fe8c:c020/64
+lo              up      default
+
+router2#
+router2# nano /etc/frr/frr.conf
+% Unknown command: nano /etc/frr/frr.conf
+router2# exit
+root@router2:~# nano /etc/frr/frr.conf
+root@router2:~#
+root@router2:~# cat /etc/frr/frr.conf
+# default to using syslog. /etc/rsyslog.d/45-frr.conf places the log in
+# /var/log/frr/frr.log
+#
+# Note:
+# FRR's configuration shell, vtysh, dynamically edits the live, in-memory
+# configuration while FRR is running. When instructed, vtysh will persist the
+# live configuration to this file, overwriting its contents. If you want to
+# avoid this, you can edit this file manually before starting FRR, or instruct
+# vtysh to write configuration to a different file.
+frr version 8.1
+frr defaults traditional
+
+hostname router2
+log syslog informational
+no ipv6 forwarding
+service integrated-vtysh-config
+
+interface enp0s8
+ description r2-r1
+ ip address 10.0.10.2/30
+ ip ospf mtu-ignore
+ ip ospf hello-interval 10
+ ip ospf dead-interval 30
+
+interface enp0s9
+ description r2-r3
+ ip address 10.0.11.2/30
+ ip ospf mtu-ignore
+ !ip ospf cost 45
+ ip ospf hello-interval 10
+ ip ospf dead-interval 30
+
+interface enp0s10
+ description net_router2
+ ip address 192.168.20.1/24
+ ip ospf mtu-ignore
+ !ip ospf cost 45
+ ip ospf hello-interval 10
+ ip ospf dead-interval 30
+
+router ospf
+ router-id 1.1.1.2
+ network 10.0.10.0/30 area 0
+ network 10.0.11.0/30 area 0
+ network 192.168.20.0/24 area 0
+ neighbor 10.0.10.1
+ neighbor 10.0.11.1
+
+log file /var/log/frr/frr.log
+default-information originate always
+root@router2:~#
+root@router2:~#
+root@router2:~#
+root@router2:~#
+root@router2:~# systemctl restart frr
+root@router2:~# systemctl enable frr
+Synchronizing state of frr.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable frr
+root@router2:~# systemctl status frr
+? frr.service - FRRouting
+     Loaded: loaded (/lib/systemd/system/frr.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sat 2026-12-26 21:20:57 UTC; 23s ago
+       Docs: https://frrouting.readthedocs.io/en/latest/setup.html
+   Main PID: 4479 (watchfrr)
+     Status: "FRR Operational"
+      Tasks: 10 (limit: 1115)
+     Memory: 20.1M
+        CPU: 256ms
+     CGroup: /system.slice/frr.service
+             +-4479 /usr/lib/frr/watchfrr -d mgmtd zebra ospfd staticd
+             +-4490 /usr/lib/frr/mgmtd -d -F traditional -A 127.0.0.1
+             +-4492 /usr/lib/frr/zebra -d -F traditional -A 127.0.0.1 -s 90000000
+             +-4497 /usr/lib/frr/ospfd -d -F traditional -A 127.0.0.1
+             L-4500 /usr/lib/frr/staticd -d -F traditional -A 127.0.0.1
+
+Dec 26 21:20:52 router2 watchfrr[4479]: [ZJW5C-1EHNT] restart all process 4480 exited with non-zero status 2
+Dec 26 21:20:56 router2 watchfrr[4479]: [QDG3Y-BY5TN] ospfd state -> up : connect succeeded
+Dec 26 21:20:57 router2 watchfrr[4479]: [QDG3Y-BY5TN] mgmtd state -> up : connect succeeded
+Dec 26 21:20:57 router2 watchfrr[4479]: [QDG3Y-BY5TN] zebra state -> up : connect succeeded
+Dec 26 21:20:57 router2 watchfrr[4479]: [QDG3Y-BY5TN] staticd state -> up : connect succeeded
+Dec 26 21:20:57 router2 watchfrr[4479]: [KWE5Q-QNGFC] all daemons up, doing startup-complete notify
+Dec 26 21:20:57 router2 frrinit.sh[4468]:  * Started watchfrr
+Dec 26 21:20:57 router2 systemd[1]: Started FRRouting.
+Dec 26 21:21:07 router2 zebra[4492]: [SAPXX-HP5B5][EC 4043309108] Extended Error: failed to retrieve link se>
+Dec 26 21:21:07 router2 zebra[4492]: [WVJCK-PPMGD][EC 4043309093] generic-netlink-cmd (NS 0) error: Operatio>
+root@router2:~#
+root@router2:~# ping 192.168.10.1
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=0.427 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=0.425 ms
+^C
+--- 192.168.10.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1007ms
+rtt min/avg/max/mdev = 0.425/0.426/0.427/0.001 ms
+root@router2:~# ping 192.168.30.1
+PING 192.168.30.1 (192.168.30.1) 56(84) bytes of data.
+64 bytes from 192.168.30.1: icmp_seq=1 ttl=64 time=0.631 ms
+64 bytes from 192.168.30.1: icmp_seq=2 ttl=64 time=0.259 ms
+^C
+--- 192.168.30.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1019ms
+rtt min/avg/max/mdev = 0.259/0.445/0.631/0.186 ms
+root@router2:~#
+
+
+
+
+
+Last login: Sat Dec 26 20:40:21 2026 from 10.0.2.2
+vagrant@router2:~$ sudo -i
+root@router2:~#
+root@router2:~# vtysh
+
+Hello, this is FRRouting (version 10.7.1).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+router2# show ip route ospf
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+IPv4 unicast VRF default:
+O>* 10.0.12.0/30 [110/200] via 10.0.10.1, enp0s8, weight 1, 00:22:15
+  *                        via 10.0.11.1, enp0s9, weight 1, 00:22:15
+O>* 192.168.10.0/24 [110/200] via 10.0.10.1, enp0s8, weight 1, 00:35:51
+O>* 192.168.30.0/24 [110/200] via 10.0.11.1, enp0s9, weight 1, 00:33:56
+router2# exit
+root@router2:~#
+root@router2:~#
+root@router2:~# tcpdump -i enp0s9
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+11:18:28.839304 IP 192.168.10.1 > router2: ICMP echo request, id 7, seq 14, length 64
+11:18:29.867809 IP 192.168.10.1 > router2: ICMP echo request, id 7, seq 15, length 64
+11:18:30.891821 IP 192.168.10.1 > router2: ICMP echo request, id 7, seq 16, length 64
+11:18:31.916158 IP 192.168.10.1 > router2: ICMP echo request, id 7, seq 17, length 64
+11:18:32.917358 IP 192.168.10.1 > router2: ICMP echo request, id 7, seq 18, length 64
+11:18:33.928199 IP 192.168.10.1 > router2: ICMP echo request, id 7, seq 19, length 64
+11:18:34.043695 IP router2 > ospf-all.mcast.net: OSPFv2, Hello, length 48
+^C
+7 packets captured
+7 packets received by filter
+0 packets dropped by kernel
+root@router2:~#
+root@router2:~#
+root@router2:~# tcpdump -i enp0s8
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s8, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+11:18:44.075953 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 29, length 64
+11:18:45.095603 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 30, length 64
+11:18:46.119952 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 31, length 64
+11:18:47.143967 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 32, length 64
+11:18:48.167686 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 33, length 64
+11:18:48.836471 IP 10.0.10.1 > ospf-all.mcast.net: OSPFv2, Hello, length 48
+11:18:49.192266 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 34, length 64
+11:18:50.216063 IP router2 > 192.168.10.1: ICMP echo reply, id 7, seq 35, length 64
+^C
+8 packets captured
+8 packets received by filter
+0 packets dropped by kernel
+root@router2:~#
+root@router2:~#
+root@router2:~# sysctl net.ipv4.conf.all.rp_filter
+net.ipv4.conf.all.rp_filter = 2
+root@router2:~# sysctl net.ipv4.conf.all.rp_filter=0
+net.ipv4.conf.all.rp_filter = 0
+root@router2:~# sysctl net.ipv4.conf.all.rp_filter
+net.ipv4.conf.all.rp_filter = 0
+root@router2:~#
+root@router2:~# vtysh
+
+Hello, this is FRRouting (version 10.7.1).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+router2# conf t
+router2(config)# int enp0s8
+% Configuration applied with notes:
+No changes found to be committed!
+router2(config-if)# ip ospf cost 1000
+router2(config-if)# exit
+router2(config)# exit
+router2# show ip route ospf
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+IPv4 unicast VRF default:
+O>* 10.0.12.0/30 [110/200] via 10.0.11.1, enp0s9, weight 1, 00:00:29
+O>* 192.168.10.0/24 [110/300] via 10.0.11.1, enp0s9, weight 1, 00:00:29
+O>* 192.168.30.0/24 [110/200] via 10.0.11.1, enp0s9, weight 1, 00:48:05
+router2# exit
+root@router2:~#
+root@router2:~#
+root@router2:~# tcpdump -i enp0s9
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+11:23:18.477464 IP 192.168.10.1 > router2: ICMP echo request, id 8, seq 11, length 64
+11:23:18.477489 IP router2 > 192.168.10.1: ICMP echo reply, id 8, seq 11, length 64
+11:23:19.501691 IP 192.168.10.1 > router2: ICMP echo request, id 8, seq 12, length 64
+11:23:19.501715 IP router2 > 192.168.10.1: ICMP echo reply, id 8, seq 12, length 64
+11:23:20.525298 IP 192.168.10.1 > router2: ICMP echo request, id 8, seq 13, length 64
+11:23:20.525324 IP router2 > 192.168.10.1: ICMP echo reply, id 8, seq 13, length 64
+11:23:21.549587 IP 192.168.10.1 > router2: ICMP echo request, id 8, seq 14, length 64
+11:23:21.549611 IP router2 > 192.168.10.1: ICMP echo reply, id 8, seq 14, length 64
+11:23:22.573483 IP 192.168.10.1 > router2: ICMP echo request, id 8, seq 15, length 64
+11:23:22.573507 IP router2 > 192.168.10.1: ICMP echo reply, id 8, seq 15, length 64
+11:23:23.597476 IP 192.168.10.1 > router2: ICMP echo request, id 8, seq 16, length 64
+11:23:23.597502 IP router2 > 192.168.10.1: ICMP echo reply, id 8, seq 16, length 64
+11:23:24.149831 IP router2 > ospf-all.mcast.net: OSPFv2, Hello, length 48
+^C
+13 packets captured
+13 packets received by filter
+0 packets dropped by kernel
+root@router2:~#
