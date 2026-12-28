@@ -31,7 +31,7 @@ OSPF
 Для выполнения ssh подключений будут использоваться отдельно сгенерированная ключевая пара ansible_key, ansible_key.pub. Она должна находится, как радом с vagrantfile при создании вм, так и при настройки ansible, радом с плейбуком.
 
 # Протокол выполнения
-
+[test](#id1)
 [- Router1](#router1)
 [- Router2](#router2)
 [- Router3](#router3)
@@ -43,6 +43,8 @@ OSPF
 <img width="593" height="484" alt="image" src="https://github.com/user-attachments/assets/1edd6dec-e7b0-4e9d-a815-953147e80c10" />
 
 # router1
+
+<a id="id1"></a>
 
 Устанавливаем ПО: traceroute tcpdump net-tools и frr frr-pythontools.
 
