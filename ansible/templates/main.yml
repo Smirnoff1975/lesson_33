@@ -1,0 +1,3 @@
+  router_id_enable: true
+# symmetric_routing=false значит cost=1000 на enp0s8 router1, если true, то cos>
+  symmetric_routing: false
