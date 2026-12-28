@@ -31,7 +31,7 @@ OSPF
 Для выполнения ssh подключений будут использоваться отдельно сгенерированная ключевая пара ansible_key, ansible_key.pub. Она должна находится, как радом с vagrantfile при создании вм, так и при настройки ansible, радом с плейбуком.
 
 # Протокол выполнения
-[test](#id1)
+
 [- Router1](#router1)
 [- Router2](#router2)
 [- Router3](#router3)
@@ -44,7 +44,6 @@ OSPF
 
 # router1
 
-<a id="id1"></a>
 
 Устанавливаем ПО: traceroute tcpdump net-tools и frr frr-pythontools.
 
@@ -359,8 +358,7 @@ router1# exit
 root@router1:~# ifconfig enp0s9 up
 root@router1:~#
 ```
-Теперь вернем интерфейс назад и повысим стоимость ospf маршрута для enp0s8 router1 до 1000. Наблюдаем перестроение маршрутов по дешевому пути.
-Для наглядности на router1 запустим пинг с 192.168.10.1 на 192.168.20.1, а на router2 запустим [tcpdump](#ассиметричный)
+Вернем интерфейс назад и смоделируем асимметричную маршрутизацию, повысим стоимость ospf маршрута для enp0s8 router1 до 1000. Наблюдаем перестроение маршрутов по дешевому пути. Для наглядности на router1 запустим пинг с 192.168.10.1 на 192.168.20.1, а на router2 запустим [tcpdump](#id1) сначала на интерфейсе enp0s9, затем на enp0s8. Видно что входящий и исходящий трафик идут через разные интерфейсы.
 ```
 root@router1:~#
 root@router1:~# vtysh
@@ -409,6 +407,12 @@ PING 192.168.20.1 (192.168.20.1) from 192.168.10.1 : 56(84) bytes of data.
 --- 192.168.20.1 ping statistics ---
 36 packets transmitted, 36 received, 0% packet loss, time 35606ms
 rtt min/avg/max/mdev = 0.423/0.744/2.279/0.493 ms
+```
+
+Теперь изменим стоимость интерфейса enp0s8 для router2 до 1000 и так же наблюдаем перестроение маршрута по дешевому пути.
+Запустим на router2 [tcpdump](#id2) на интерфейсе enp0s9, видно что входящий и исходящий трафик теперь идут через один интерфейс.
+
+```
 root@router1:~# ping -I 192.168.10.1 192.168.20.1
 PING 192.168.20.1 (192.168.20.1) from 192.168.10.1 : 56(84) bytes of data.
 64 bytes from 192.168.20.1: icmp_seq=1 ttl=63 time=0.625 ms
@@ -669,7 +673,8 @@ O>* 192.168.30.0/24 [110/200] via 10.0.11.1, enp0s9, weight 1, 00:33:56
 router2# exit
 root@router2:~#
 ```
-# ассиметричный
+Асимметричный роутинг.
+<a id="id1"></a>
 ```
 root@router2:~#
 root@router2:~# tcpdump -i enp0s9
@@ -712,6 +717,10 @@ net.ipv4.conf.all.rp_filter = 0
 root@router2:~# sysctl net.ipv4.conf.all.rp_filter
 net.ipv4.conf.all.rp_filter = 0
 root@router2:~#
+```
+Симметричный роутинг.
+<a id="id2"></a>
+```
 root@router2:~# vtysh
 
 Hello, this is FRRouting (version 10.7.1).
