@@ -44,6 +44,8 @@ OSPF
 
 # router1
 
+Устанавливаем ПО: traceroute tcpdump net-tools и frr frr-pythontools.
+
 ```
 E:\Vagrant\ospf>vagrant ssh router1
 
@@ -136,6 +138,11 @@ root@router1:~#
 root@router1:~#
 root@router1:~#
 root@router1:~#
+```
+Включаем параметр ядра, отвечающий за пересылку транзитных пакетов net.ipv4.conf.all.forwarding = 1.
+Производим настройку frr - включаем динамическую маршрутизацию ospf и приступаем к описанию сетевых интерфейсов и соседних сетей для ospf на всех маршрутизаторах стенда (router1, router2, router3).
+
+```
 root@router1:~# echo "net.ipv4.conf.all.forwarding = 1" >> /etc/sysctl.conf
 root@router1:~# sysctl net.ipv4.conf.all.forwarding=1
 net.ipv4.conf.all.forwarding = 1
@@ -230,12 +237,11 @@ default-information originate always
 root@router1:~# ls -l /etc/frr/frr.conf
 -rw-r----- 1 frr frr 1282 Dec 26 20:30 /etc/frr/frr.conf
 root@router1:~#
-root@router1:~# systemct restart frr
-Command 'systemct' not found, did you mean:
-  command 'systemctl' from deb systemd (249.11-0ubuntu3.21)
-  command 'systemctl' from deb systemctl (1.4.4181-1.1)
-Try: apt install <deb name>
-root@router1:~#
+```
+После окончания настройки frr.conf перезапускаем службу frr, проверяем состояние.
+Есть пара единичных ошибок, связанные с тем что стенд виртуальный. В любом случае сети стоящие за маршрутизаторами (192.168.10.0/24, 192.168.20.0/24, 192.168.30.0/24) теперь стали доступны с соседних роутеров - icmp пакеты проходят. 
+
+```
 root@router1:~#
 root@router1:~# systemctl restart frr
 root@router1:~# systemctl enable frr
@@ -311,6 +317,11 @@ router1#
 router1# ifconfig enp0s9 down
 % Unknown command: ifconfig enp0s9 down
 router1# exit
+```
+
+Выключим один интерфейс на router1 и посмотрим перестроится маршрут.
+
+```
 root@router1:~#
 root@router1:~# ifconfig enp0s9 down
 root@router1:~#
@@ -345,7 +356,10 @@ router1#
 router1# exit
 root@router1:~# ifconfig enp0s9 up
 root@router1:~#
-root@router1:~#
+```
+Теперь вернем интерфейс назад и повысим стоимость ospf маршрута для enp0s8 router1 до 1000. Наблюдаем перестроение маршрутов по дешевому пути.
+Для наглядности на router1 запустим пинг с 192.168.10.1 на 192.168.20.1, а на router2 запустим [tcpdump](#ассиметричныйтрафик)
+```
 root@router1:~#
 root@router1:~# vtysh
 
@@ -652,6 +666,9 @@ O>* 192.168.10.0/24 [110/200] via 10.0.10.1, enp0s8, weight 1, 00:35:51
 O>* 192.168.30.0/24 [110/200] via 10.0.11.1, enp0s9, weight 1, 00:33:56
 router2# exit
 root@router2:~#
+```
+# ассиметричный трафик
+```
 root@router2:~#
 root@router2:~# tcpdump -i enp0s9
 tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
